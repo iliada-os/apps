@@ -2,8 +2,10 @@ name = "VLC"
 summary = "Play videos and music"
 category = "Media"
 # `vlc` is a metapackage; the program and its plugins are separate packages.
+# The metapackage itself carries VLC's desktop entry (its name and icon in
+# Applications and the dock), so it is included too.
 source = { debian = "vlc-bin" }
-include = ["vlc-plugin-base", "vlc-plugin-qt", "vlc-plugin-video-output", "vlc-data", "qtwayland5"]
+include = ["vlc", "vlc-plugin-base", "vlc-plugin-qt", "vlc-plugin-video-output", "vlc-data", "qtwayland5"]
 exec = "vlc"
 folders = ["videos", "music"]
 permissions = [{ capability = "sound", purpose = "To play sound." }]
@@ -11,4 +13,4 @@ permissions = [{ capability = "sound", purpose = "To play sound." }]
 # app's other libraries; point it at the plugins (both architectures).
 env = { VLC_PLUGIN_PATH = "/usr/lib/x86_64-linux-gnu/vlc/plugins:/usr/lib/aarch64-linux-gnu/vlc/plugins" }
 not_needed = ["microphone"] # it links an audio library, but never records
-build = 1
+build = 2
