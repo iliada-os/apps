@@ -1,0 +1,6 @@
+name = "Celluloid"
+summary = "Play videos and music"
+category = "Media"
+source = { debian = "celluloid" }
+folders = ["videos", "music"]
+permissions = [{ capability = "sound", purpose = "To play sound." }]
