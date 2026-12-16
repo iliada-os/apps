@@ -3,3 +3,5 @@ summary = "Record and edit audio"
 category = "Media"
 source = { debian = "audacity" }
 folders = ["music"]
+permissions = [{ capability = "microphone", purpose = "To record sound." }]
+build = 1
