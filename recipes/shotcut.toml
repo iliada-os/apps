@@ -1,0 +1,9 @@
+name = "Shotcut"
+summary = "Edit videos"
+category = "Media"
+source = { debian = "shotcut" }
+include = ["shotcut-data", "melt"]
+folders = ["videos", "music", "pictures"]
+permissions = [
+  { capability = "sound", purpose = "To play sound." },
+]

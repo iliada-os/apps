@@ -1,0 +1,7 @@
+name = "Chess"
+summary = "Play chess against the computer"
+category = "Games"
+source = { debian = "gnome-chess" }
+include = ["gnuchess"]
+# Its engine lives in /usr/games.
+env = { PATH = "/usr/games:/usr/bin:/bin" }

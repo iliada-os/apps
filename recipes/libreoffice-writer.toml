@@ -13,3 +13,4 @@ folders = ["documents"]
 # Debian's install script copies LibreOffice's main configuration into /etc;
 # Iliada never runs install scripts, so the recipe does it.
 copy = { "etc/libreoffice/registry/main.xcd" = "usr/lib/libreoffice/share/.registry/main.xcd" }
+build = 1 # with the SVG picture loader its sidebar needs

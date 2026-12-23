@@ -1,0 +1,4 @@
+name = "Mahjongg"
+summary = "Match the tiles"
+category = "Games"
+source = { debian = "gnome-mahjongg" }
