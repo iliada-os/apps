@@ -1,0 +1,5 @@
+name = "HandBrake"
+summary = "Convert videos to other formats"
+category = "Media"
+source = { debian = "handbrake" }
+folders = ["videos"]

@@ -3,3 +3,12 @@ libreoffice-draw  # 2026-11-13 did not start:  Failed to open display Warning: f
 gnome-characters  # 2026-11-14 did not start:  bwrap: execvp /usr/share/org.gnome.Characters/org.gnome.Characters: No such file or directory 
 kmail  # 2026-11-14 did not start:      export $(dbus-launch) 
 gnome-text-editor  # 2026-12-16 not wanted: Iliada comes with a Text Editor; two apps with one name confuse people
+kdenlive  # 2026-12-24 did not start: needs a session bus, which apps don't get
+obs-studio  # 2026-12-24 cannot record the screen from inside the sandbox
+gnome-maps  # 2026-12-24 did not start: JavaScript, and nothing brings gjs
+gnome-snapshot  # 2026-12-24 did not start: no camerabin (GStreamer)
+cheese  # 2026-12-24 opens, but not tested with a camera yet
+blender  # 2026-12-24 did not start: Debian builds it for X11 only
+calibre  # 2026-12-24 did not start: Python, and nothing brings python3
+supertuxkart  # 2026-12-24 starts, but showed no window in the VM (no graphics card there)
+krita  # 2026-12-24 did not start: insists on X11, which apps don't get

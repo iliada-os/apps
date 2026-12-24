@@ -1,0 +1,10 @@
+name = "Rhythmbox"
+summary = "Play and organise your music"
+category = "Media"
+source = { debian = "rhythmbox" }
+include = ["rhythmbox-data"]
+network = true
+folders = ["music"]
+permissions = [
+  { capability = "sound", purpose = "To play sound." },
+]

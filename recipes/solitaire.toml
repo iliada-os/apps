@@ -1,0 +1,5 @@
+name = "Solitaire"
+summary = "Play card games"
+category = "Games"
+source = { debian = "aisleriot" }
+include = ["libcrypt1"]

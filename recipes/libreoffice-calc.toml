@@ -9,3 +9,4 @@ args = ["--calc"]
 env = { SAL_USE_VCLPLUGIN = "gtk3" }
 folders = ["documents"]
 copy = { "etc/libreoffice/registry/main.xcd" = "usr/lib/libreoffice/share/.registry/main.xcd" }
+build = 1 # with the SVG picture loader its sidebar needs
