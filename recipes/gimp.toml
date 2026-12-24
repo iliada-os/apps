@@ -2,6 +2,8 @@ name = "GIMP"
 summary = "Edit photos and images"
 category = "Graphics"
 source = { debian = "gimp" }
+# Its settings (/etc/gimp): without them it starts with an error.
+include = ["gimp-data"]
 folders = ["pictures"]
 not_needed = ["microphone"] # it links an audio library, but never records
-build = 1
+build = 2
