@@ -9,4 +9,19 @@ args = ["--calc"]
 env = { SAL_USE_VCLPLUGIN = "gtk3" }
 folders = ["documents"]
 copy = { "etc/libreoffice/registry/main.xcd" = "usr/lib/libreoffice/share/.registry/main.xcd" }
-build = 1 # with the SVG picture loader its sidebar needs
+build = 2 # with "Save as PDF" for Homer
+
+[[intent]]
+name = "save_as_pdf"
+title = "Save a spreadsheet as a PDF"
+description = "Makes a PDF of a spreadsheet in the folder given, with the same name. Its window need not be open."
+run = ["--headless", "--convert-to", "pdf", "--outdir", "{folder}", "{file}"]
+wait = true
+[intent.params.file]
+type = "path"
+description = "The spreadsheet"
+required = true
+[intent.params.folder]
+type = "path"
+description = "Where the PDF goes"
+required = true

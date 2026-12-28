@@ -13,4 +13,19 @@ folders = ["documents"]
 # Debian's install script copies LibreOffice's main configuration into /etc;
 # Iliada never runs install scripts, so the recipe does it.
 copy = { "etc/libreoffice/registry/main.xcd" = "usr/lib/libreoffice/share/.registry/main.xcd" }
-build = 1 # with the SVG picture loader its sidebar needs
+build = 2 # with "Save as PDF" for Homer
+
+[[intent]]
+name = "save_as_pdf"
+title = "Save a document as a PDF"
+description = "Makes a PDF of a document in the folder given, with the same name. Its window need not be open."
+run = ["--headless", "--convert-to", "pdf", "--outdir", "{folder}", "{file}"]
+wait = true
+[intent.params.file]
+type = "path"
+description = "The document"
+required = true
+[intent.params.folder]
+type = "path"
+description = "Where the PDF goes"
+required = true
