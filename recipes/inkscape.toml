@@ -3,3 +3,20 @@ summary = "Vector drawing"
 category = "Graphics"
 source = { debian = "inkscape" }
 folders = ["pictures"]
+build = 1 # asks for Pictures, and "Save as PNG or PDF" for Homer
+
+[[intent]]
+name = "save_as"
+title = "Save a drawing as a PNG or PDF"
+description = "Makes a PNG picture or a PDF of an SVG drawing, next to it and with the same name. A file of that name is replaced. Its window need not be open."
+run = ["--export-type={kind}", "{file}"]
+wait = true
+saves = "{file.folder}/{file.stem}.{kind}"
+[intent.params.file]
+type = "path"
+description = "The drawing"
+required = true
+[intent.params.kind]
+type = "enum"
+values = ["png", "pdf"]
+required = true

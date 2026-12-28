@@ -14,9 +14,10 @@ build = 2 # with "Save as PDF" for Homer
 [[intent]]
 name = "save_as_pdf"
 title = "Save a spreadsheet as a PDF"
-description = "Makes a PDF of a spreadsheet in the folder given, with the same name. Its window need not be open."
+description = "Makes a PDF of a spreadsheet in the folder given, with the same name. A PDF of that name is replaced. Its window need not be open."
 run = ["--headless", "--convert-to", "pdf", "--outdir", "{folder}", "{file}"]
 wait = true
+saves = "{folder}/{file.stem}.pdf"
 [intent.params.file]
 type = "path"
 description = "The spreadsheet"
