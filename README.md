@@ -51,6 +51,10 @@ never runs those). `[write]` adds files with the given contents
 (`"usr/lib/firefox-esr/distribution/policies.json" = '''…'''`): settings a
 distribution would ship, such as the browsers' Bitwarden policy.
 
+`[[intent]]` parts say what the app lets Homer do, and `mcp = ["--mcp"]` that
+it speaks MCP (iliada's `docs/app-intents.md`). A mistake in them stops the
+build.
+
 Apps Debian doesn't carry come from the maker's own `.deb`, pinned by its
 SHA-256: `source = { url = "https://…/app_1.0_amd64.deb", sha256 = "…",
 vendor = "com.example" }` (`vendor` is the app id's prefix; `arch`, default

@@ -9,4 +9,20 @@ args = ["--impress"]
 env = { SAL_USE_VCLPLUGIN = "gtk3" }
 folders = ["documents"]
 copy = { "etc/libreoffice/registry/main.xcd" = "usr/lib/libreoffice/share/.registry/main.xcd" }
-build = 1 # with the SVG picture loader its sidebar needs
+build = 2 # with "Save as PDF" for Homer
+
+[[intent]]
+name = "save_as_pdf"
+title = "Save a presentation as a PDF"
+description = "Makes a PDF of a presentation in the folder given, with the same name. A PDF of that name is replaced. Its window need not be open."
+run = ["--headless", "--convert-to", "pdf", "--outdir", "{folder}", "{file}"]
+wait = true
+saves = "{folder}/{file.stem}.pdf"
+[intent.params.file]
+type = "path"
+description = "The presentation"
+required = true
+[intent.params.folder]
+type = "path"
+description = "Where the PDF goes"
+required = true
