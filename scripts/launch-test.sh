@@ -32,6 +32,13 @@ for app in "${apps[@]}"; do
     printf '%-24s %-8s %s\n' "$name" MISSING "no bundle was built" >> "$RESULTS/summary.txt"
     continue
   fi
+  # A GTK app without the SVG picture loader runs, but draws a "missing
+  # picture" sign in place of its icons (Calculator's Undo).
+  if find "$BUNDLES/$app/Contents/Libraries" -name 'libgtk-[34].so*' 2>/dev/null | grep -q . &&
+    ! find "$BUNDLES/$app/Contents" -name '*pixbufloader*svg*.so' | grep -q .; then
+    printf '%-24s %-8s %s\n' "$name" NO-SVG "GTK without librsvg2-common: icons are missing" >> "$RESULTS/summary.txt"
+    continue
+  fi
   VM "rm -rf '/Applications/$app'"
   tar -C "$BUNDLES" -cf - "$app" | VM "tar -C /Applications -xf -"
   VM "bash -s" <<SH

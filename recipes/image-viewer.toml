@@ -3,3 +3,4 @@ summary = "View pictures"
 category = "Graphics"
 source = { debian = "loupe" }
 folders = ["pictures"]
+build = 1
