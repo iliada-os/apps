@@ -6,7 +6,7 @@ exec = "firefox-esr"
 network = true
 folders = ["downloads"]
 permissions = [{ capability = "sound", purpose = "To play sound." }]
-build = 1
+build = 2
 
 # Bitwarden comes with Firefox and is where passwords are saved (Firefox's
 # own password saving is off, so there is one place for them). People can
@@ -25,4 +25,20 @@ build = 1
     }
   }
 }
+'''
+
+# Firefox draws its own window buttons. In the Mac-like style Iliada lends it
+# a style sheet that makes them red, yellow and green; elsewhere the file is
+# empty, and on an older Iliada it is not there.
+"usr/lib/firefox-esr/defaults/pref/iliada.js" = '''
+pref("general.config.filename", "iliada.cfg");
+pref("general.config.obscure_value", 0);
+pref("general.config.sandbox_enabled", false);
+'''
+"usr/lib/firefox-esr/iliada.cfg" = '''
+// Firefox skips the first line.
+try {
+  const sheets = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
+  sheets.loadAndRegisterSheet(Services.io.newURI("file:///run/iliada/config/firefox.css"), sheets.USER_SHEET);
+} catch (e) {}
 '''

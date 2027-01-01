@@ -9,7 +9,7 @@ network = true
 args = ["--ozone-platform=wayland"]
 folders = ["downloads"]
 permissions = [{ capability = "sound", purpose = "To play sound." }]
-build = 1
+build = 2
 
 # Bitwarden comes with Chromium and is where passwords are saved (Chromium's
 # own password saving is off, so there is one place for them).
