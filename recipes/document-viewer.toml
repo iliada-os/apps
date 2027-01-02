@@ -3,3 +3,4 @@ summary = "Read PDFs and documents"
 category = "Office"
 source = { debian = "evince" }
 folders = ["documents", "downloads"]
+build = 1

@@ -4,3 +4,4 @@ category = "Internet"
 source = { debian = "transmission-gtk" }
 network = true
 folders = ["downloads"]
+build = 1
